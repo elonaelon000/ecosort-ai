@@ -56,8 +56,11 @@ Python 3.11 or 3.12 is recommended.
 
 ```bash
 python -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
+
+On Windows PowerShell, use `.venv\Scripts\Activate.ps1` instead of `source .venv/bin/activate`.
 
 Download and prepare the dataset:
 
