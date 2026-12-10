@@ -46,11 +46,27 @@ Do not fill in metrics until the corresponding command has actually been run.
 - Pretrained ImageNet weights: yes
 - Change from baseline: transfer learning + feature extractor
 - Epochs completed: _TBD_
-- Test accuracy: _TBD_
-- Macro F1: _TBD_
-- Did it improve over baseline?: _TBD_
+- Test accuracy: 0.9036 (90.4% rounded)
+- Macro F1: 0.9084
+- Test examples: 384
+- Did it improve over baseline?: not established by the committed evaluation report
 - Failure cases: _TBD_
 - What I learned: _TBD_
+
+### Recorded held-out evaluation
+
+The committed [metrics JSON](reports/metrics.json) and [classification report](reports/classification_report.txt) identify the evaluated architecture as `mobilenet`. The following numbers come from those files, not a new training run.
+
+| Class | Precision | Recall | F1 | Test support |
+| --- | ---: | ---: | ---: | ---: |
+| cardboard | 0.9649 | 0.9016 | 0.9322 | 61 |
+| glass | 0.8571 | 0.9474 | 0.9000 | 76 |
+| metal | 0.8667 | 0.8387 | 0.8525 | 62 |
+| paper | 0.9643 | 0.9000 | 0.9310 | 90 |
+| plastic | 0.8667 | 0.8904 | 0.8784 | 73 |
+| trash | 0.9167 | 1.0000 | 0.9565 | 22 |
+
+Metal has the lowest F1 in this split. The trash recall is based on just 22 examples, so it should not be interpreted as reliable perfect recall on real-world waste. The baseline comparison and unrecorded training details remain unknown here. See the [confusion matrix](reports/confusion_matrix.png) for the pattern of class errors.
 
 ## Practical limitations
 
