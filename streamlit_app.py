@@ -4,10 +4,10 @@ import json
 from pathlib import Path
 
 import streamlit as st
-from PIL import Image
 
 from src.ecosort.guidance import disposal_guidance
 from src.ecosort.predict import predict_image
+from src.ecosort.uploads import load_uploaded_image
 
 MODEL_PATH = Path("models/ecosort.pt")
 METRICS_PATH = Path("reports/metrics.json")
@@ -255,11 +255,15 @@ with left:
         label_visibility="collapsed",
     )
 
+    image = None
     if uploaded_file is not None:
-        image = Image.open(uploaded_file).convert("RGB")
-        st.image(image, caption="Uploaded image", use_container_width=True)
+        try:
+            image = load_uploaded_image(uploaded_file)
+        except ValueError as exc:
+            st.error(str(exc))
+        else:
+            st.image(image, caption="Uploaded image", use_container_width=True)
     else:
-        image = None
         st.info("Upload an image to start the classification.")
 
 with right:
